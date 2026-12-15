@@ -90,7 +90,7 @@ AEM is currently only optimized for an MKID with an interdigitated capacitor and
 
 1)	Open the AEM application.
 
-    <img src="https://github.com/user-attachments/assets/b824d5a3-3860-405c-811e-0c7098826bb5" alt="AEM GUI" width="500" length="500"/>
+    <img width="2567" height="1495" alt="Updated AEM GUI" src="https://github.com/user-attachments/assets/788586d5-4a5b-4e14-a68f-23e4e646f1bc" />
 
 
 2)	Import the “Starting Geometry” Project File into AEM. The “Starting Geometry” will consist of an interdigitated capacitor area and four polygons surrounding the MKID pixel. A general design layout is shown here and also provided in the zip file as a guide. All other design choices (i.e. inductor design, size of pixel, feedline design) are free to choose. **Please Note:** For the automation to work correctly, the left and the right interdigitated capacitor polygons must be the same length (Y-Axis).
@@ -98,16 +98,25 @@ AEM is currently only optimized for an MKID with an interdigitated capacitor and
 
 
 
-3)	Choose the Start, End & number of resonators. This will create a list of equidistant resonant frequencies from Start to End.
-4)	If you require resonators that are not equidistant in frequency space, select the Non-Equidistant Resonators option. This option will ask you to import a txt file containing all your desired resonances (MHz) in the following form: SHOW PIC OF NON EQUIDISTANT TXT FILE.
-5)	 Choose your Mesh Level. The Mesh Level defines how accurate the simulation is but also how fast the automation is as well. For more details on Mesh, please see the Sonnet User’s manual: https://www.sonnetsoftware.com/support/downloads/manuals/st_users.pdf
-6)	The coordinates in the top right of the application (X1, X2, Y1, Y2) dictate the coordinates of the box in the GND plane which the MKID pixel sits in. If you suspect these coordinates are not correct for your geometry, you can select the coordinates in the visual representation of the MKID in AEM to display coordinates and adjust any errors.
-7)	Select the Capacitor Spacing. This is the distance (Y-Direction) between interdigitated capacitor fingers.
-8)	Select the Finger Thickness. This is the width (Y-Direction) of each interdigitated capacitor finger.
-9)	Select the initial Coupling Bar Thickness. This again is the width (Y-Direction) of the coupling bar. This value will most likely change during parameterization in order to control quality factor (Qc) however, to reduce the number of iterations required, please see Single Pixel Design Before Automation.
-10)	Start Automation.
+3)	Choose the Start Frequency (MHz), End Frequency (MHz) & number of MKIDs. This will create a list of equidistant resonant frequencies from Start Frequency to End Frequency.
 
-It is likely that AEM will pause for a few seconds between simulations despite Sonnet finishing a simulation. This pause is usually no longer than 60 seconds and it uncommon. AEM Lk has procedures in place to overcome this error and the automation will continue after a short period.
+4)	Set the minimum and maximum coupling quality factor ($Q_c$) range for all MKID geometries. 
+
+5)	 Choose your Mesh Level. The Mesh Level defines how accurate the simulation is but also how fast the automation is as well. For more details on Mesh, please see the Sonnet User’s manual: https://www.sonnetsoftware.com/support/downloads/manuals/st_users.pdf
+    
+6)	The coordinates in the top right of the application (X1, X2, Y1, Y2) dictate the coordinates of the box in the GND plane which the MKID pixel sits in. If you suspect these coordinates are not correct for your geometry, you can select the coordinates in the visual representation of the MKID in AEM to display coordinates and adjust any errors.
+   
+7)	Set the Spacing Between Capacitor Legs (um). This is the distance (Y-Direction) between interdigitated capacitor fingers.
+   
+8)	Set the Capacitor Leg Width (um). This is the width (Y-Direction) of each interdigitated capacitor finger.
+   
+9)	Set the Coupling Bar Width. This is the width (Y-Direction) of the coupling bar, the widest capacitor leg closest to the feedline. This value will most likely change during parameterisation in order to control quality factor ($Q_c$) however, to reduce the number of iterations required, please see Single Pixel Design Before Automation.
+
+10)	Set the Critical Dimension (um). This value dictates the number of cells within the project and their associated lengths. For MKID design, a critical dimension between 1 micron to 0.1 micron is commonly used depending on fabrication capabilities. NOTE: Lowering the critical dimension increases the runtime required between each simulation as the runtime in Sonnet is proportional to the number of cells$^{3}$.
+    
+11)	Begin Automation.
+
+It is likely that AEM will pause for a few seconds between simulations despite Sonnet finishing a simulation. This pause is usually no longer than a few seconds. 
 
 ### **Correcting Data**
 AEM contains two main analysis scripts (*Auto_Sim* and *Auto_Extract*) that facilitate simulation, data analysis and error catching. Sonnet’s output files (.csv files) can contain some non-physical values that must be identified during automation. These errors include; |S21| above 1, the S21 parameter “falling off” after resonance, no resonance found in the frequency sweep etc. 
@@ -116,5 +125,6 @@ This errors are typically caught by AEM and are corrected by either varying the 
 The .zip found in this repository contain scripts from the following:
 
 **SonnetLab Toolbox:** https://www.sonnetsoftware.com/support/sonnet-suites/sonnetlab.html
+UPDATE 2026: The SonnetLab Toolbox is no longer shared by Sonnet Software and thus the link above is broken. The SonnetLab Toolbox can be found in this repository and is property of Bashir Souid and Sonnet Software.
 
 **Intersections:** Douglas Schwarz (2024). Fast and Robust Curve Intersections (https://www.mathworks.com/matlabcentral/fileexchange/11837-fast-and-robust-curve-intersections), MATLAB Central File Exchange. Retrieved July 10, 2024.
