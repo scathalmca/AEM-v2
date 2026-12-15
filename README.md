@@ -11,7 +11,7 @@ AEM currently only operates with an MKID pixel with an interdigitated capacitor 
 
   <img src="https://github.com/user-attachments/assets/8a3c5b20-dc2c-4749-8611-4a9fb329d784" alt="xgeom" width="400" height="400">
 
-AEM currently only works with Sonnet v18 and below. Also, AEM is designed as an MATLAB application for MATLAB 2025 and previous versions.
+### ***AEM currently only works with Sonnet v18 and below. Also, AEM is designed as an MATLAB application for MATLAB 2025 and previous versions.**
 
 You can find more information about AEM in the following paper:
 
