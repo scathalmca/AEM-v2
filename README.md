@@ -94,7 +94,8 @@ AEM is currently only optimized for an MKID with an interdigitated capacitor and
 
 
 2)	Import the “Starting Geometry” Project File into AEM. The “Starting Geometry” will consist of an interdigitated capacitor area and four polygons surrounding the MKID pixel. A general design layout is shown here and also provided in the zip file as a guide. All other design choices (i.e. inductor design, size of pixel, feedline design) are free to choose. **Please Note:** For the automation to work correctly, the left and the right interdigitated capacitor polygons must be the same length (Y-Axis).
-    <img src="https://github.com/user-attachments/assets/65a99e55-8638-40a9-a1fe-0d3b375a0f6b" alt="Starting Geometry AEM" width="500">
+    <img width="1737" height="1699" alt="348468872-65a99e55-8638-40a9-a1fe-0d3b375a0f6b" src="https://github.com/user-attachments/assets/222c95b4-db41-4300-9a3a-340d799fd8b3" />
+
 
 
 
