@@ -7,11 +7,11 @@ This repository is the updated version of AEM.
 
 **AEM** is an app developed for the automation of design and simulation of MKID pixels for MKID array/prototype building using MATLAB, the EM simulation software: Sonnet and the SonnetLab toolbox. This work was done in collaboration between Maynooth University, Dublin Institute for Advanced Studies and Dublin City University, Ireland. If any of the original scripts in this repository are used in scientific publications, please cite the original author (See citation.cff). 
 
-AEM currently only operates with an MKID pixel with an interdigitated capacitor and a 4 ground plane polygons surrounding the MKID in the configuration below. The user is free to design anything else (I.e. Inductor, feedline, antenna, etc) within the project file as AEM will not interact with them.
+AEM currently only operates with an MKID pixel with an interdigitated capacitor and a 4 ground plane polygons surrounding the MKID. The user is free to design anything else (I.e. Inductor, feedline, antenna, etc) within the project file as AEM will not interact with them.
 
   <img src="https://github.com/user-attachments/assets/8a3c5b20-dc2c-4749-8611-4a9fb329d784" alt="xgeom" width="400" height="400">
 
-
+AEM currently only works with Sonnet v18 and below. Also, AEM is designed as an MATLAB application for MATLAB 2025 and previous versions.
 
 You can find more information about AEM in the following paper:
 
